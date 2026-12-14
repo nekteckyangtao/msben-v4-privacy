@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MsBen V4 鸿蒙邀请测试版的隐私政策。">
+  <title>MsBen V4 隐私政策</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #1b2634;
+      background: #f3f6fa;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .inner { max-width: 52rem; margin-inline: auto; padding-inline: 1.5rem; }
+    header { background: #214795; color: #fff; }
+    header .inner { padding-block: 1.65rem; }
+    header p { margin: 0; color: #e0eaff; }
+    h1 { margin: 0 0 .25rem; font-size: 1.9rem; line-height: 1.35; }
+    main { background: #fff; }
+    main .inner { padding-block: 1.5rem 2.25rem; }
+    .facts { margin: 0 0 1.25rem; padding-block: 0 1rem; border-bottom: 1px solid #dce3ed; }
+    .facts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .5rem; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    h2 { margin: 1.65rem 0 .65rem; font-size: 1.2rem; line-height: 1.45; }
+    p { margin: .65rem 0; }
+    .purposes { margin: .5rem 0; }
+    .purposes > div { padding-block: .65rem; border-top: 1px solid #dce3ed; }
+    .purposes dt { margin-bottom: .2rem; }
+    .notice { padding: .7rem .9rem; border-inline-start: 3px solid #214795; background: #f0f5ff; }
+    ul { margin: .55rem 0; padding-inline-start: 1.4rem; }
+    li + li { margin-top: .45rem; }
+    a { color: #164990; overflow-wrap: anywhere; text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid #164990; outline-offset: 3px; }
+    footer .inner { padding-block: .75rem; color: #46566a; font-size: .875rem; }
+    @media (max-width: 30rem) {
+      .inner { padding-inline: 1rem; }
+      h1 { font-size: 1.6rem; }
+      .facts > div { grid-template-columns: 6.25rem minmax(0, 1fr); }
+    }
+    @media print {
+      :root, main, header { background: #fff; color: #000; }
+      header p { color: #000; }
+      .inner { max-width: none; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>MsBen V4 隐私政策</h1>
+      <p>鸿蒙邀请测试版 1.0.0</p>
+    </div>
+  </header>
+  <main>
+    <article class="inner" aria-label="MsBen V4 隐私政策">
+      <dl class="facts">
+        <div><dt>信息处理者</dt><dd>杨涛</dd></div>
+        <div><dt>隐私联系邮箱</dt><dd><a href="mailto:592953547@qq.com">592953547@qq.com</a></dd></div>
+        <div><dt>生效时间</dt><dd>本鸿蒙邀请测试版开始分发之日</dd></div>
+      </dl>
+      <p>MsBen V4 是配合兼容智能笔和点阵纸使用的调试工具，无需在本应用内注册或登录。本政策适用于鸿蒙邀请测试版 1.0.0（应用包名 <bdi>com.afpen.msbenv4</bdi>）。</p>
+
+      <section aria-labelledby="handling">
+        <h2 id="handling">一、我们如何处理信息</h2>
+        <dl class="purposes">
+          <div>
+            <dt>搜索和连接智能笔</dt>
+            <dd>读取附近蓝牙广播的设备名、服务 UUID、信号强度与系统提供的设备标识；如兼容笔广播 MAC 地址，也会读取该地址。信息用于在本机显示、筛选和去重，以及连接您选中的笔。</dd>
+          </div>
+          <div>
+            <dt>查看设备状态和调试</dt>
+            <dd>读取已连接笔的电量、固件版本、串码、存储状态及协议报文，用于展示状态和处理指令。对时会通过蓝牙将手机当前时间戳发给已连接的笔。</dd>
+          </div>
+          <div>
+            <dt>实时书写和离线同步</dt>
+            <dd>处理笔上报的点阵坐标、压力（设备支持时）、时间或计数、页码和码段，并在本机绘制笔迹。您主动发起离线同步时，应用通过蓝牙从笔读取已存的笔迹，不进行身份识别，也不上传笔迹。</dd>
+          </div>
+          <div>
+            <dt>画板校准</dt>
+            <dd>在本地应用数据中保存纸张坐标边界和方向等校准结果，并用笔的广播 MAC 或系统蓝牙设备标识关联，以便下次连接时恢复校准。</dd>
+          </div>
+          <div>
+            <dt>固件升级</dt>
+            <dd>仅在您选取固件文件后读取该文件的名称、大小和内容，并处理升级状态和设备回包。启动升级后，固件通过蓝牙发给已连接的笔，不会上传到服务器。</dd>
+          </div>
+          <div>
+            <dt>诊断日志与导出</dt>
+            <dd>记录时间、连接及升级状态、错误和部分蓝牙报文用于排查。日志可能含串码、对时时间戳、页码或码段等协议字段。日志不自动上传；仅在您主动导出时写入系统文件选择器所选位置。</dd>
+          </div>
+        </dl>
+        <p class="notice"><strong>书写内容可能包含个人信息或敏感信息。</strong>测试时请避免使用不必要的真实敏感内容。对外发送日志前，请检查并遮盖不希望披露的信息。</p>
+      </section>
+
+      <section aria-labelledby="storage">
+        <h2 id="storage">二、权限、存储和对外提供</h2>
+        <ul>
+          <li><strong>蓝牙权限</strong>用于搜索、连接和与笔通信。可以拒绝或在系统设置中撤回；撤回后，依赖蓝牙的功能不可用。本应用不申请定位、通讯录、相机或麦克风权限。</li>
+          <li>笔迹和当前日志在应用运行期间于本机内存中处理，不建立账号笔迹库，也不会在关闭应用后从本地文件恢复。可以在应用中清空画板或日志。</li>
+          <li>本机校准数据在重置对应笔的校准、清除应用数据或卸载时移除。已导出的文件由您自行管理；清空应用内日志不会删除导出文件。</li>
+          <li>笔上原有的离线数据由笔保存。清空画板或卸载应用不会删除笔中的数据。您可在连接后明确发起并确认「删除离线数据」操作。</li>
+          <li>本版本没有接入第三方广告、行为统计或云同步 SDK，不自动将笔迹、设备数据、固件和诊断日志传给开发者或第三方服务器，也不向境外传输这些应用内数据。若您选择第三方存储位置导出文件，或主动转发文件，由您选择的服务或接收方处理。</li>
+          <li>华为应用市场或 AppTest 提供测试分发、下载和安装服务时，可能按其自身隐私声明处理平台相关信息；这与本应用通过蓝牙处理的笔迹和设备数据不同。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="choices">
+        <h2 id="choices">三、您的选择和权利</h2>
+        <p>您可以在应用内查看设备和画板信息、清空画板和日志、重置校准，也可以在系统设置中撤回蓝牙权限、清除应用数据，或删除自行导出的文件。</p>
+        <p>您可通过政策所列邮箱提出查询、复制、更正、删除、撤回同意或投诉请求。为避免误处理他人信息，我们可能核实请求与相关数据的关系，并按适用规定处理。</p>
+        <p>您主动提供反馈或诊断材料时，请仅提供排查所需内容。我们将材料用于处理相关问题，并在为处理所需的期限内保存，法律法规另有规定的除外。</p>
+        <p>本应用并非专为儿童设计。未满十四周岁的儿童请在监护人指导下使用，不要未经监护人同意向他人提供包含个人信息的笔迹或日志。监护人可以通过隐私联系邮箱联系我们。</p>
+      </section>
+
+      <section aria-labelledby="updates">
+        <h2 id="updates">四、政策更新与联系</h2>
+        <p>如果后续版本改变信息处理的目的、方式或范围，我们会更新本政策，并按适用要求告知用户或重新取得同意。</p>
+        <p>如对本政策或个人信息处理有疑问，请联系 <a href="mailto:592953547@qq.com">592953547@qq.com</a>。</p>
+      </section>
+    </article>
+  </main>
+  <footer><div class="inner">MsBen V4 · 鸿蒙邀请测试版</div></footer>
+</body>
+</html>
